@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' https://leo-sync.bartoszmar.workers.dev; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#141210">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Leo">
+<title>Leo Tracker</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body>
+<div class="app" id="app">
+  <section class="scr" id="today" aria-label="Today"></section>
+  <section class="scr" id="history" aria-label="History" hidden></section>
+  <section class="scr" id="growth" aria-label="Growth" hidden></section>
+  <section class="scr" id="spitup" aria-label="Spit-up" hidden></section>
+  <section class="scr" id="stats" aria-label="Analytics" hidden></section>
+  <section class="scr" id="medical" aria-label="Medical" hidden></section>
+  <section class="scr" id="settings" aria-label="Settings" hidden></section>
+
+  <div class="quick" id="quick">
+    <button class="q k-feed" id="qFeed">Feed<small>bottle</small></button>
+    <button class="q k-sleep" id="qSleep">Asleep<small>start sleep</small></button>
+    <button class="q k-diaper" id="qDiaper">Diaper<small>wee / poo</small></button>
+    <button class="q k-spit" id="qSpit">Spit-up<small>S · M · L</small></button>
+  </div>
+  <nav>
+    <button data-go="today" aria-current="true">Today</button>
+    <button data-go="history" aria-current="false">History</button>
+    <button data-go="growth" aria-current="false">Growth</button>
+    <button data-go="medical" aria-current="false">Medical</button>
+    <button data-go="settings" aria-current="false">Settings</button>
+  </nav>
+
+  <div id="layer"></div>
+  <div class="toast" id="toast" role="status" hidden><span id="toastMsg"></span><button id="toastUndo">Undo</button></div>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
