@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://leo-sync.bartoszmar.workers.dev https://api.openai.com; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#141311">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Leo">
+<title>Leo Tracker</title>
+<script src="js/theme.js"></script>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+</head>
+<body>
+<div class="app" id="app">
+  <section class="scr" id="today" aria-label="Today"></section>
+  <section class="scr" id="history" aria-label="History" hidden></section>
+  <section class="scr" id="growth" aria-label="Growth" hidden></section>
+  <section class="scr" id="spitup" aria-label="Spit-up" hidden></section>
+  <section class="scr" id="stats" aria-label="Analytics" hidden></section>
+  <section class="scr" id="vitamins" aria-label="Vitamins" hidden></section>
+  <section class="scr" id="family" aria-label="Care schedule" hidden></section>
+  <section class="scr" id="care" aria-label="Daily care" hidden></section>
+  <section class="scr" id="act" aria-label="Activity" hidden></section>
+  <section class="scr" id="medical" aria-label="Medical" hidden></section>
+  <section class="scr" id="settings" aria-label="Settings" hidden></section>
+
+  <div class="quick" id="quick" role="group" aria-label="Quick log">
+    <button class="q k-feed" id="qFeed"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 3h4M9 6h6l1 3v10a2 2 0 01-2 2h-4a2 2 0 01-2-2V9z"/><path d="M8 13h8"/></svg><span>Feed</span></button>
+    <button class="q k-spit" id="qSpit"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5s6 6.3 6 10.5a6 6 0 01-12 0c0-4.2 6-10.5 6-10.5z"/></svg><span>Spit-up</span></button>
+    <button class="q k-sleep" id="qSleep"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19 14.5A7.5 7.5 0 019.5 5a7.5 7.5 0 109.5 9.5z"/></svg><span id="qSleepT">Sleep</span></button>
+    <button class="q k-diaper" id="qDiaper"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h18v3a9 9 0 01-18 0z"/><path d="M8 7.5v2M16 7.5v2"/></svg><span>Diaper</span></button>
+  </div>
+  <nav aria-label="Main">
+    <button data-go="today" aria-current="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span>Today</span></button>
+    <button data-go="history" aria-current="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><span>History</span></button>
+    <button data-go="growth" aria-current="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 19h16M5 15l4-4 4 3 6-7"/></svg><span>Growth</span></button>
+    <button data-go="medical" aria-current="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4v5a4 4 0 008 0V4"/><path d="M10 13v1a5 5 0 0010 0v-1"/><circle cx="20" cy="11" r="2"/></svg><span>Medical</span></button>
+    <button data-go="settings" aria-current="false"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg><span>Settings</span></button>
+  </nav>
+
+  <div id="layer"></div>
+  <div class="toast" id="toast" role="status" hidden><span id="toastMsg"></span><button id="toastUndo">Undo</button></div>
+</div>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
